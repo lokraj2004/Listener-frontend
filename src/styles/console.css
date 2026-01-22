@@ -1,0 +1,197 @@
+:root {
+  --bg-dark: #0d1117;
+  --bg-panel: #161b22;
+  --border-color: #30363d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --accent-blue: #58a6ff;
+  
+  /* Button Colors */
+  --btn-bg: #21262d;
+  --btn-border: #30363d;
+  --btn-text: #c9d1d9;
+  --btn-hover-bg: #30363d;
+  
+  /* Log Colors */
+  --log-info: #7ee787;
+  --log-warn: #d29922;
+  --log-error: #f85149;
+  --log-data: #a5d6ff;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  overflow: hidden; /* Prevent body scroll, handle in container */
+}
+
+/* Ensure the app takes full height and width */
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.console-container {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: var(--bg-dark);
+  font-size: 14px;
+  line-height: 1.2;
+  font-family: 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.console-container::-webkit-scrollbar {
+  width: 12px;
+}
+.console-container::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+.console-container::-webkit-scrollbar-thumb {
+  background-color: #30363d;
+  border: 3px solid var(--bg-dark);
+  border-radius: 6px;
+}
+.console-container::-webkit-scrollbar-thumb:hover {
+  background-color: #484f58;
+}
+
+.log-line {
+  white-space: nowrap;
+  border-bottom: none;
+  padding: 1px 0;
+  display: flex;
+  align-items: flex-start;
+  
+  overflow: hidden;
+  text-overflow: ellipsis;    /* trim long logs */
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+/* Log types */
+.log-info { color: var(--text-primary); }
+.log-warn { color: var(--log-warn); }
+.log-error { color: var(--log-error); }
+.log-data { color: var(--log-data); }
+
+.timestamp {
+  color: var(--text-secondary);
+  margin-right: 12px;
+  min-width: 90px;
+  font-size: 0.9em;
+  user-select: none;
+}
+
+/* ===== Control Panel ===== */
+.control-panel {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.2rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.panel-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.panel-btn {
+  background-color: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--btn-text);
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.panel-btn:hover {
+  background-color: var(--btn-hover-bg);
+  border-color: #8b949e;
+}
+
+.panel-btn.stop {
+  color: var(--log-error);
+  border-color: rgba(248, 81, 73, 0.4);
+  background: rgba(248, 81, 73, 0.1);
+}
+.panel-btn.stop:hover {
+  background: rgba(248, 81, 73, 0.2);
+  border-color: var(--log-error);
+}
+
+.panel-btn.warn {
+  color: var(--log-warn);
+  border-color: rgba(210, 153, 34, 0.4);
+  background: rgba(210, 153, 34, 0.1);
+}
+.panel-btn.warn:hover {
+  background: rgba(210, 153, 34, 0.2);
+  border-color: var(--log-warn);
+}
+
+.panel-btn.danger {
+  color: #fff;
+  background: #da3633;
+  border-color: #da3633;
+}
+.panel-btn.danger:hover {
+  background: #b62324;
+}
+.log-message {
+  font-family: 'Courier New', monospace;
+}
+
+/* Optional: hover to see full line */
+.log-line:hover {
+  white-space: normal;
+}
+
+/* Disabled Delete Bucket button */
+.panel-btn.danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(60%);
+}
+
+/* Optional: subtle visual hint on hover */
+.panel-btn.danger:disabled:hover {
+  box-shadow: none;
+}
